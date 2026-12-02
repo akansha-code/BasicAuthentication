@@ -1,6 +1,7 @@
 package com.example.demo;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -26,7 +27,7 @@ public class UserService implements UserDetailsService {
         UserEntity user = getUserFromUsername(username);
         return User.
                 builder().username(user.getUsername()).password(user.getPassword())
-                        .authorities(Collections.emptyList()).
+                        .authorities(new SimpleGrantedAuthority(user.getRole())).
                 build();
     }
 }

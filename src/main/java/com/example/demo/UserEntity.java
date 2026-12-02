@@ -18,6 +18,25 @@ public class UserEntity {
     @Column(name="is_active")
     private Boolean isActive;
 
+    @Column(name="role")
+    private String role;
+
+    public UserEntity(Long id, String username, String password, Boolean isActive, String role) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.isActive = isActive;
+        this.role = role;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
     public Long getId() {
         return id;
     }
@@ -53,10 +72,4 @@ public class UserEntity {
         isActive = active;
     }
 
-    public UserEntity(Long id, String username, String password, Boolean isActive) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.isActive = isActive;
-    }
 }

@@ -24,12 +24,13 @@ public class UserController {
     public JwtService jwtService;
 
     @GetMapping("/encodePassword")
-    public void saveUserWithEncodedPassword(@RequestParam String username, @RequestParam String password)
+    public void saveUserWithEncodedPassword(@RequestParam String username, @RequestParam String password, @RequestParam String role)
     {
         UserEntity user = new UserEntity();
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
         user.setActive(true);
+        user.setRole(role);
         userRepository.save(user);
     }
 
@@ -40,8 +41,9 @@ public class UserController {
         Authentication authenticate =  authenticationManager.authenticate( new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword()));
         if(authenticate.isAuthenticated())
         {
-            System.out.println("is authenticated");
-            return jwtService.generateToken(authRequest.getUsername());
+            String role = authenticate.getAuthorities().iterator().next().getAuthority()
+                    .replace("ROLE_", "");
+            return jwtService.generateToken(authRequest.getUsername(),role);
         }
         return null;
     }
